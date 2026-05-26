@@ -1,0 +1,44 @@
+To do:
+
+    Logic:
+        - Implement backward process
+
+    Visualization:
+        - Show tracks of individual samples with fading colors to indicate time
+
+    Style:
+        - Vector field: Normalized vectors, color-coded by magnitude
+        - Add global plot style settings that are used universally
+        - Add x and y axis to all plots
+        - 
+
+
+
+
+When notebook restart freezes:
+
+ps aux | grep jupyter --> Kill kernel
+
+ls /run/user/7050953/jupyter/runtime/ --> Remove json file
+
+pkill -f "extensionHost", wait for 10-20 secs
+
+
+
+Run this for activating micromamba env:
+
+# >>> mamba initialize >>>
+# !! Contents within this block are managed by 'micromamba shell init' !!
+echo 'Initializing micromamba...'
+export MAMBA_EXE='/hsopt/micromamba/micromamba';
+export MAMBA_ROOT_PREFIX='/hshome/bbd0953/micromamba';
+__mamba_setup="$("$MAMBA_EXE" shell hook --shell bash --root-prefix "$MAMBA_ROOT_PREFIX" 2> /dev/null)"
+if [ $? -eq 0 ]; then
+    eval "$__mamba_setup"
+else
+    alias micromamba="$MAMBA_EXE"  # Fallback on help from micromamba activate
+fi
+unset __mamba_setup
+# <<< mamba initialize <<<
+
+micromamba activate toymodel
